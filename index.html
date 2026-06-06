@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmos — Voyage au cœur de l'univers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Playfair+Display:wght@400;700&family=Lato:wght@300;400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050A1E;
+            --surface: #0A1428;
+            --surface2: #0F1A36;
+            --border: rgba(74, 107, 255, 0.15);
+            --text: #E0E0E0;
+            --muted: #8A94B8;
+            --accent: #4A6BFF;
+            --accent2: #8A2BE2;
+            --accent3: #00FFA3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(ellipse at 10% 10%, rgba(74, 107, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 90%, rgba(138, 43, 226, 0.08) 0%, transparent 50%);
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 40px;
+            background: rgba(5, 10, 30, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent);
+            cursor: pointer;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-links a {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--muted);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s, left 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+            background: rgba(74, 107, 255, 0.05);
+        }
+
+        .nav-links a:hover::after {
+            width: 80%;
+            left: 10%;
+        }
+
+        .nav-btn {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            padding: 8px 20px;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            background: transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+        }
+
+        .nav-btn:hover {
+            background: var(--accent);
+            color: var(--bg);
+            box-shadow: 0 0 10px rgba(74, 107, 255, 0.3);
+        }
+
+        /* Hero */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-chip {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--accent2);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        #hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(36px, 6vw, 72px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            color: var(--muted);
+            max-width: 600px;
+            margin-bottom: 32px;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            padding: 12px 28px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: white;
+            border: none;
+            box-shadow: 0 0 15px rgba(74, 107, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(74, 107, 255, 0.5);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--accent);
+            background: rgba(74, 107, 255, 0.05);
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+            padding: 40px;
+            background: rgba(10, 20, 40, 0.5);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stat {
+            text-align: center;
+            padding: 16px 24px;
+            background: rgba(74, 107, 255, 0.03);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-num {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-lbl {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+
+        /* Sections */
+        .sec {
+            padding: 80px 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .sec-full {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 80px 40px;
+        }
+
+        .sec-full .inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .sec-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: var(--accent2);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(24px, 4vw, 40px);
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.2;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sec-sub {
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            color: var(--muted);
+            max-width: 500px;
+            margin-bottom: 40px;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* Nébula Cards (Modules) */
+        .nebula-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .nebula-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nebula-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(74, 107, 255, 0.08) 0%, transparent 70%);
+            transition: transform 0.5s;
+        }
+
+        .nebula-card:hover::before {
+            transform: translate(20%, 20%);
+        }
+
+        .nebula-card:hover {
+            border-color: rgba(74, 107, 255, 0.4);
+            box-shadow: 0 0 20px rgba(74, 107, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .nebula-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+            color: var(--accent);
+        }
+
+        .nebula-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .nebula-desc {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .nebula-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            display: inline-block;
+            background: rgba(74, 107, 255, 0.1);
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        /* Système Solaire */
+        .solar-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .solar-wrap {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--bg);
+            position: relative;
+            height: 400px;
+        }
+
+        #solar-canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .solar-ctrl {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .ctrl-row label {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .ctrl-row label span {
+            color: var(--accent);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .info-box {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--muted);
+            padding: 12px 16px;
+            background: rgba(74, 107, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            line-height: 1.8;
+        }
+
+        .info-box span {
+            color: var(--accent);
+        }
+
+        /* Quiz */
+        .quiz-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-top {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .quiz-top span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .qbar-bg {
+            flex: 1;
+            height: 2px;
+            background: var(--border);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .qbar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            transition: width 0.4s;
+        }
+
+        .quiz-body {
+            padding: 28px 24px;
+        }
+
+        .q-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .q-ctx {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--accent);
+            padding: 8px 14px;
+            background: rgba(74, 107, 255, 0.06);
+            border-left: 2px solid var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .q-opts {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .q-opt {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text);
+            font-size: 13px;
+            font-family: 'Lato', sans-serif;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .q-opt:hover:not(:disabled) {
+            border-color: var(--accent);
+            background: rgba(74, 107, 255, 0.05);
+        }
+
+        .q-opt.correct {
+            border-color: var(--accent3);
+            background: rgba(0, 255, 163, 0.08);
+            color: var(--accent3);
+        }
+
+        .q-opt.wrong {
+            border-color: #F05E5E;
+            background: rgba(240, 94, 94, 0.08);
+            color: #F05E5E;
+        }
+
+        .q-key {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            color: var(--muted);
+            width: 20px;
+            flex-shrink: 0;
+        }
+
+        .q-fb {
+            font-size: 13px;
+            font-weight: 300;
+            line-height: 1.65;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 18px;
+            display: none;
+        }
+
+        .q-fb.show {
+            display: block;
+        }
+
+        .q-fb.ok {
+            border: 1px solid rgba(0, 255, 163, 0.2);
+            color: var(--accent3);
+        }
+
+        .q-fb.ko {
+            border: 1px solid rgba(240, 94, 94, 0.2);
+            color: #F0A0A0;
+        }
+
+        .q-next {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            padding: 10px 24px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: none;
+            letter-spacing: 1px;
+        }
+
+        .q-next.show {
+            display: inline-block;
+        }
+
+        .q-next:hover {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        /* Galerie */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .gallery-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--surface);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(74, 107, 255, 0.2);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .gallery-info {
+            padding: 16px;
+        }
+
+        .gallery-info h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .gallery-info p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* Calculateur */
+        .calc-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px;
+            max-width: 500px;
+            margin: 40px auto 0;
+        }
+
+        .calc-wrap h3 {
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        .calc-wrap label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: var(--muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .calc-wrap input {
+            width: 100%;
+            padding: 10px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text);
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 16px;
+        }
+
+        .calc-wrap button {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            padding: 10px 20px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+        }
+
+        .calc-wrap button:hover {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .calc-wrap #calc-result {
+            margin-top: 16px;
+            font-size: 14px;
+            color: var(--accent3);
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 36px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .f-logo {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent);
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        .f-copy {
+            font-size: 12px;
+            color: var(--muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .nebula-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .solar-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stats {
+                gap: 24px;
+            }
+            nav {
+                padding: 14px 20px;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nebula-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-logo">✧ COSMOS</div>
+        <div class="nav-links">
+            <a href="#planets">Planètes</a>
+            <a href="#solar-system">Système Solaire</a>
+            <a href="#quiz">Quiz</a>
+            <a href="#gallery">Galerie</a>
+            <a href="#calculator">Calculateur</a>
+        </div>
+        <button class="nav-btn" onclick="document.getElementById('planets').scrollIntoView({behavior:'smooth'})">Commencer</button>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <canvas id="stars"></canvas>
+        <div class="hero-chip">Explorez l'univers</div>
+        <h1>VOYAGE AU CŒUR<br>DE L'UNIVERS</h1>
+        <p class="hero-sub">Découvrez les mystères du cosmos à travers des simulations, des quiz et des images époustouflantes.</p>
+        <div class="hero-btns">
+            <a href="#planets" class="btn btn-primary">Explorer les planètes</a>
+            <a href="#solar-system" class="btn btn-ghost">Voir le système solaire</a>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-num">8</div>
+            <div class="stat-lbl">Planètes</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">100<span>+</span></div>
+            <div class="stat-lbl">Milliards de galaxies</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">13<span>.</span>8</div>
+            <div class="stat-lbl">Milliards d'années</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">5<span>+</span></div>
+            <div class="stat-lbl">Missions spatiales</div>
+        </div>
+    </div>
+
+    <!-- MODULES (Nébula Cards) -->
+    <section id="planets" class="sec">
+        <div class="sec-label">// Curriculum</div>
+        <h2>EXPLOREZ LES MERVEILLES DU COSMOS</h2>
+        <p class="sec-sub">De Mercure aux galaxies lointaines, chaque module vous guide avec des explications visuelles et des simulations.</p>
+        <div class="nebula-grid">
+            <div class="nebula-card" onclick="document.getElementById('solar-system').scrollIntoView({behavior:'smooth'})">
+                <div class="nebula-icon">☿</div>
+                <div class="nebula-title">Système Solaire</div>
+                <div class="nebula-desc">Découvrez les 8 planètes et leurs caractéristiques uniques, des géantes gazeuses aux planètes rocheuses.</div>
+                <span class="nebula-tag">Débutant</span>
+            </div>
+            <div class="nebula-card" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">
+                <div class="nebula-icon">⭐</div>
+                <div class="nebula-title">Étoiles & Nébuleuses</div>
+                <div class="nebula-desc">Plongez dans le cycle de vie des étoiles, des nébuleuses aux supernovas, en passant par les trous noirs.</div>
+                <span class="nebula-tag">Intermédiaire</span>
+            </div>
+            <div class="nebula-card" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">
+                <div class="nebula-icon">🌌</div>
+                <div class="nebula-title">Galaxies & Univers</div>
+                <div class="nebula-desc">Explorez la Voie Lactée, Andromède, et les théories sur l'expansion de l'univers.</div>
+                <span class="nebula-tag">Avancé</span>
+            </div>
+            <div class="nebula-card" onclick="document.getElementById('calculator').scrollIntoView({behavior:'smooth'})">
+                <div class="nebula-icon">🔭</div>
+                <div class="nebula-title">Outils Astronomiques</div>
+                <div class="nebula-desc">Calculez des distances, convertissez des unités, et utilisez des outils pour explorer l'espace.</div>
+                <span class="nebula-tag">Débutant</span>
+            </div>
+            <div class="nebula-card" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">
+                <div class="nebula-icon">📷</div>
+                <div class="nebula-title">Galerie Spatiale</div>
+                <div class="nebula-desc">Admirez les plus belles images de l'univers, captées par Hubble et James Webb.</div>
+                <span class="nebula-tag">Tous niveaux</span>
+            </div>
+            <div class="nebula-card" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">
+                <div class="nebula-icon">🧠</div>
+                <div class="nebula-title">Quiz Astronomique</div>
+                <div class="nebula-desc">Testez vos connaissances avec des quiz adaptés à votre niveau.</div>
+                <span class="nebula-tag">Débutant</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SYSTÈME SOLAIRE -->
+    <section id="solar-system" class="sec-full">
+        <div class="inner solar-grid">
+            <div>
+                <div class="sec-label">// Simulateur</div>
+                <h2>Système Solaire Interactif</h2>
+                <p class="sec-sub">Observez les planètes en mouvement et ajustez les paramètres pour mieux comprendre leur orbite.</p>
+                <div class="solar-ctrl">
+                    <div class="ctrl-row">
+                        <label>Vitesse de rotation <span id="lbl-speed">1x</span></label>
+                        <input type="range" id="sl-speed" min="1" max="10" value="1" oninput="updateSpeed()">
+                    </div>
+                    <div class="ctrl-row">
+                        <label>Taille des planètes <span id="lbl-size">100%</span></label>
+                        <input type="range" id="sl-size" min="50" max="200" value="100" oninput="updateSize()">
+                    </div>
+                    <div class="info-box">
+                        1 UA = 149,6 millions de km<br>
+                        <span id="scale-info">Échelle : 1 UA = 100px</span>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-wrap">
+                <canvas id="solar-canvas" width="500" height="400"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="sec">
+        <div class="sec-label">// Quiz</div>
+        <h2>TESTEZ VOS CONNAISSANCES</h2>
+        <p class="sec-sub">Répondez à ces questions pour évaluer votre maîtrise de l'astronomie.</p>
+        <div class="quiz-card" id="quiz-card">
+            <div class="quiz-top">
+                <span id="q-num">01 / 04</span>
+                <div class="qbar-bg"><div class="qbar-fill" id="q-bar" style="width:25%"></div></div>
+                <span id="q-score">Score : 0</span>
+            </div>
+            <div class="quiz-body">
+                <div class="q-text" id="q-text"></div>
+                <div class="q-ctx" id="q-ctx"></div>
+                <div class="q-opts" id="q-opts"></div>
+                <div class="q-fb" id="q-fb"></div>
+                <button class="q-next" id="q-next" onclick="nextQ()">Question suivante →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULATEUR -->
+    <section id="calculator" class="sec-full">
+        <div class="inner">
+            <div class="sec-label">// Outils</div>
+            <h2>CALCULATEUR ASTRONOMIQUE</h2>
+            <p class="sec-sub">Convertissez des distances en années-lumière ou calculez des orbites.</p>
+            <div class="calc-wrap">
+                <h3>🔭 Distance en années-lumière</h3>
+                <label>Distance en kilomètres :</label>
+                <input type="number" id="distance-km" placeholder="Ex: 9461000000000" value="9461000000000">
+                <button onclick="calculateLightYears()">Calculer</button>
+                <p id="calc-result">9 461 000 000 000 km ≈ 1 année-lumière</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIE -->
+    <section id="gallery" class="sec">
+        <div class="sec-label">// Galerie</div>
+        <h2>GALERIE SPATIALE</h2>
+        <p class="sec-sub">Les plus belles images de l'univers, captées par les télescopes Hubble et James Webb.</p>
+        <div class="gallery-grid" id="gallery"></div>
+    </section>
+
+    <footer>
+        <div class="f-logo">✧ COSMOS</div>
+        <div class="f-copy">L'astronomie, rendue accessible à tous · 2026</div>
+    </footer>
+
+    <script>
+        // Fond étoilé
+        const starsCanvas = document.getElementById('stars');
+        const starsCtx = starsCanvas.getContext('2d');
+        starsCanvas.width = window.innerWidth;
+        starsCanvas.height = window.innerHeight;
+
+        function drawStars() {
+            starsCtx.fillStyle = 'var(--bg)';
+            starsCtx.fillRect(0, 0, starsCanvas.width, starsCanvas.height);
+            for (let i = 0; i < 200; i++) {
+                const x = Math.random() * starsCanvas.width;
+                const y = Math.random() * starsCanvas.height;
+                const size = Math.random() * 1.5;
+                const opacity = Math.random() * 0.6 + 0.2;
+                starsCtx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
+                starsCtx.beginPath();
+                starsCtx.arc(x, y, size, 0, Math.PI * 2);
+                starsCtx.fill();
+            }
+        }
+        drawStars();
+        window.addEventListener('resize', () => {
+            starsCanvas.width = window.innerWidth;
+            starsCanvas.height = window.innerHeight;
+            drawStars();
+        });
+
+        // Système solaire
+        const solarCanvas = document.getElementById('solar-canvas');
+        const solarCtx = solarCanvas.getContext('2d');
+        let speed = 1;
+        let scale = 1;
+
+        const planets = [
+            { name: 'Mercure', distance: 40, radius: 3, color: '#A9A9A9', speed: 0.04 * speed },
+            { name: 'Vénus', distance: 60, radius: 5, color: '#F5F5DC', speed: 0.025 * speed },
+            { name: 'Terre', distance: 90, radius: 5.5, color: '#1E90FF', speed: 0.02 * speed },
+            { name: 'Mars', distance: 120, radius: 4, color: '#FF4500', speed: 0.015 * speed },
+            { name: 'Jupiter', distance: 160, radius: 10, color: '#F4A460', speed: 0.008 * speed },
+            { name: 'Saturne', distance: 210, radius: 9, color: '#D2B48C', speed: 0.005 * speed },
+            { name: 'Uranus', distance: 260, radius: 6, color: '#9370DB', speed: 0.003 * speed },
+            { name: 'Neptune', distance: 310, radius: 6, color: '#00008B', speed: 0.002 * speed }
+        ];
+
+        function updateSpeed() {
+            speed = parseFloat(document.getElementById('sl-speed').value);
+            document.getElementById('lbl-speed').textContent = speed + 'x';
+            planets.forEach((p, i) => {
+                p.speed = [0.04, 0.025, 0.02, 0.015, 0.008, 0.005, 0.003, 0.002][i] * speed;
+            });
+        }
+
+        function updateSize() {
+            scale = parseFloat(document.getElementById('sl-size').value) / 100;
+            document.getElementById('lbl-size').textContent = document.getElementById('sl-size').value + '%';
+        }
+
+        function drawSolarSystem() {
+            solarCtx.fillStyle = 'var(--bg)';
+            solarCtx.fillRect(0, 0, solarCanvas.width, solarCanvas.height);
+
+            // Soleil
+            const sunRadius = 12 * scale;
+            solarCtx.beginPath();
+            solarCtx.arc(solarCanvas.width / 2, solarCanvas.height / 2, sunRadius, 0, Math.PI * 2);
+            solarCtx.fillStyle = '#FFD700';
+            solarCtx.fill();
+            solarCtx.strokeStyle = '#FF8C00';
+            solarCtx.lineWidth = 2;
+            solarCtx.stroke();
+
+            // Orbites et planètes
+            planets.forEach(p => {
+                // Orbite
+                solarCtx.beginPath();
+                solarCtx.arc(solarCanvas.width / 2, solarCanvas.height / 2, p.distance * scale, 0, Math.PI * 2);
+                solarCtx.strokeStyle = 'rgba(74, 107, 255, 0.1)';
+                solarCtx.stroke();
+
+                // Planète
+                const angle = Date.now() * p.speed;
+                const x = solarCanvas.width / 2 + Math.cos(angle) * p.distance * scale;
+                const y = solarCanvas.height / 2 + Math.sin(angle) * p.distance * scale;
+
+                solarCtx.beginPath();
+                solarCtx.arc(x, y, p.radius * scale, 0, Math.PI * 2);
+                solarCtx.fillStyle = p.color;
+                solarCtx.fill();
+            });
+
+            requestAnimationFrame(drawSolarSystem);
+        }
+        drawSolarSystem();
+
+        // Quiz
+        const questions = [
+            {
+                q: "Quelle est la planète la plus proche du Soleil ?",
+                ctx: "Système solaire",
+                opts: ["Vénus", "Mercure", "Terre", "Mars"],
+                correct: 1,
+                fb: "Mercure est la première planète du système solaire, à environ 58 millions de km du Soleil."
+            },
+            {
+                q: "Quelle étoile est la plus proche de la Terre (hors Soleil) ?",
+                ctx: "Étoiles",
+                opts: ["Sirius", "Proxima Centauri", "Alpha Centauri", "Betelgeuse"],
+                correct: 1,
+                fb: "Proxima Centauri est à environ 4,24 années-lumière de la Terre."
+            },
+            {
+                q: "Quel est le nom de la galaxie dans laquelle nous vivons ?",
+                ctx: "Galaxies",
+                opts: ["Andromède", "Voie Lactée", "Nuage de Magellan", "Triangulum"],
+                correct: 1,
+                fb: "La Voie Lactée est notre galaxie, un ensemble de 100 à 400 milliards d'étoiles."
+            },
+            {
+                q: "Quelle planète est connue pour ses anneaux ?",
+                ctx: "Système solaire",
+                opts: ["Jupiter", "Saturne", "Uranus", "Neptune"],
+                correct: 1,
+                fb: "Saturne possède les anneaux les plus visibles et spectaculaires du système solaire."
+            }
+        ];
+
+        let qIdx = 0, score = 0, answered = false;
+        const keys = ['A', 'B', 'C', 'D'];
+
+        function loadQ() {
+            const q = questions[qIdx];
+            document.getElementById('q-num').textContent = String(qIdx + 1).padStart(2, '0') + ' / 04';
+            document.getElementById('q-bar').style.width = ((qIdx + 1) / 4 * 100) + '%';
+            document.getElementById('q-text').textContent = q.q;
+            document.getElementById('q-ctx').textContent = q.ctx;
+            document.getElementById('q-fb').className = 'q-fb';
+            document.getElementById('q-next').className = 'q-next';
+            answered = false;
+            const opts = document.getElementById('q-opts');
+            opts.innerHTML = '';
+            q.opts.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'q-opt';
+                btn.innerHTML = `<span class="q-key">${keys[i]}</span>${opt}`;
+                btn.onclick = () => pick(i);
+                opts.appendChild(btn);
+            });
+        }
+
+        function pick(i) {
+            if (answered) return;
+            answered = true;
+            const q = questions[qIdx];
+            const btns = document.querySelectorAll('.q-opt');
+            btns.forEach(b => b.disabled = true);
+            const fb = document.getElementById('q-fb');
+            if (i === q.correct) {
+                btns[i].classList.add('correct');
+                score++;
+                document.getElementById('q-score').textContent = 'Score : ' + score;
+                fb.textContent = '✓ ' + q.fb;
+                fb.className = 'q-fb show ok';
+            } else {
+                btns[i].classList.add('wrong');
+                btns[q.correct].classList.add('correct');
+                fb.textContent = '✗ ' + q.fb;
+                fb.className = 'q-fb show ko';
+            }
+            const nxt = document.getElementById('q-next');
+            nxt.className = 'q-next show';
+            nxt.textContent = qIdx === questions.length - 1 ? 'Voir le résultat →' : 'Question suivante →';
+        }
+
+        function nextQ() {
+            qIdx++;
+            if (qIdx >= questions.length) {
+                const msgs = ['Continue à explorer !', 'Pas mal !', 'Très bien !', 'Presque parfait !', 'Score parfait !'];
+                document.getElementById('quiz-card').innerHTML = `
+                    <div style="text-align:center;padding:48px 24px">
+                        <div style="font-family:'Orbitron',sans-serif;font-size:72px;color:#4A6BFF;margin-bottom:12px">${score}/${questions.length}</div>
+                        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8A94B8;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:24px">${msgs[score]}</div>
+                        <button class="btn btn-primary" onclick="qIdx=0;score=0;rebuildQuiz()">Recommencer</button>
+                    </div>
+                `;
+            } else {
+                loadQ();
+            }
+        }
+
+        function rebuildQuiz() {
+            document.getElementById('quiz-card').innerHTML = `
+                <div class="quiz-top">
+                    <span id="q-num">01 / 04</span>
+                    <div class="qbar-bg"><div class="qbar-fill" id="q-bar" style="width:25%"></div></div>
+                    <span id="q-score">Score : 0</span>
+                </div>
+                <div class="quiz-body">
+                    <div class="q-text" id="q-text"></div>
+                    <div class="q-ctx" id="q-ctx"></div>
+                    <div class="q-opts" id="q-opts"></div>
+                    <div class="q-fb" id="q-fb"></div>
+                    <button class="q-next" id="q-next" onclick="nextQ()">Question suivante →</button>
+                </div>
+            `;
+            loadQ();
+        }
+
+        loadQ();
+
+        // Calculateur
+        function calculateLightYears() {
+            const distanceKm = parseFloat(document.getElementById('distance-km').value);
+            const lightYearKm = 9.461e12;
+            const lightYears = distanceKm / lightYearKm;
+            document.getElementById('calc-result').textContent = `${(distanceKm).toLocaleString()} km ≈ ${lightYears.toFixed(4)} années-lumière`;
+        }
+
+        // Galerie
+        const galleryImages = [
+            { title: "Nébuleuse d'Orion", desc: "Une pouponnière d'étoiles située à 1 344 années-lumière.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg/800px-Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg" },
+            { title: "Galaxie d'Andromède", desc: "La galaxie spirale la plus proche de la Voie Lactée.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Andromeda_Galaxy_%28with_h-alpha%29.jpg/800px-Andromeda_Galaxy_%28with_h-alpha%29.jpg" },
+            { title: "Piliers de la Création", desc: "Une image emblématique du télescope Hubble.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg/800px-Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg" },
+            { title: "Saturne et ses anneaux", desc: "Photographiée par la sonde Cassini.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Saturn_during_Equinox.jpg/800px-Saturn_during_Equinox.jpg" },
+            { title: "Nébuleuse du Crabe", desc: "Reste d'une supernova observée en 1054.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Crab_Nebula.jpg/800px-Crab_Nebula.jpg" },
+            { title: "Trou noir (M87*)", desc: "Première image d'un trou noir, capturée en 2019.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Black_hole_-_Messier_87.jpg/800px-Black_hole_-_Messier_87.jpg" },
+            { title: "Nébuleuse de l'Aigle", desc: "Une région de formation d'étoiles dans la constellation du Serpent.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Eagle_nebula_pillars.jpg/800px-Eagle_nebula_pillars.jpg" },
+            { title: "Jupiter", desc: "La plus grande planète du système solaire.", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Jupiter_and_its_shrunken_Great_Red_Spot.jpg/800px-Jupiter_and_its_shrunken_Great_Red_Spot.jpg" }
+        ];
+
+        const gallery = document.getElementById('gallery');
+        galleryImages.forEach(img => {
+            const card = document.createElement('div');
+            card.className = 'gallery-card';
+            card.innerHTML = `
+                <img src="${img.img}" alt="${img.title}" loading="lazy">
+                <div class="gallery-info">
+                    <h4>${img.title}</h4>
+                    <p>${img.desc}</p>
+                </div>
+            `;
+            gallery.appendChild(card);
+        });
+    </script>
+</body>
+</html>
